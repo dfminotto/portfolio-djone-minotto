@@ -43,8 +43,11 @@ a { color: inherit; }
 @keyframes run { to { transform: translateX(-50%); } }
 
 /* Cabeçalho */
-header.top { position: absolute; left: 0; right: 0; z-index: 5; color: var(--bone); }
-header.top .in { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; }
+header.top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: var(--bone); transition: background .3s ease, box-shadow .3s ease; }
+header.top .in { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; transition: padding .3s ease; }
+header.top.solid { background: rgba(17,19,18,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(238,232,220,.08); }
+header.top.solid .in { padding-block: 14px; }
+section[id], .hero { scroll-margin-top: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .04em; }
 .pole { width: 12px; height: 34px; border-radius: 6px; border: 1.5px solid var(--bone); background: repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--bone) 5px 10px, #2b4f86 10px 15px); }
 nav.menu { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
@@ -316,6 +319,19 @@ footer a { color: #cfc8b8; }
 </footer>
 
 <script>
+(function () {
+  var header = document.querySelector('header.top');
+  var bars = [document.querySelector('.demo'), document.querySelector('.ticker')];
+  function place() {
+    var h = bars.reduce(function (s, el) { return s + (el ? el.offsetHeight : 0); }, 0);
+    var y = window.scrollY;
+    header.style.top = Math.max(0, h - y) + 'px';
+    header.classList.toggle('solid', y > h + 40);
+  }
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place);
+  place();
+})();
 (function () {
   var nome = (new URLSearchParams(location.search).get('nome') || '').trim().slice(0, 40);
   if (!nome) return;
