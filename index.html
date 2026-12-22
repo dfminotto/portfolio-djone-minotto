@@ -55,11 +55,13 @@ body {
 
 /* Language switch */
 .lang-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.lang-switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .lang {
   font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em;
-  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); color: var(--fg); cursor: pointer;
+  min-width: 44px; padding: 6px 14px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted); cursor: pointer;
 }
+.lang[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .pt, .en { display: inline; }
 html[lang="en"] .pt { display: none; }
@@ -166,7 +168,10 @@ footer a { color: var(--accent); font-weight: 600; }
 </style>
 <main class="wrap">
   <div class="lang-row">
-    <button type="button" class="lang" id="lang-btn" aria-label="Switch language / Mudar idioma">EN</button>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" class="lang" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" class="lang" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 
   <section class="hero">
@@ -221,18 +226,19 @@ footer a { color: var(--accent); font-weight: 600; }
 <script>
 (function () {
   var root = document.documentElement;
-  var btn = document.getElementById('lang-btn');
+  var buttons = document.querySelectorAll('.lang[data-lang]');
   function apply(lang) {
     root.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
-    btn.textContent = lang === 'en' ? 'PT' : 'EN';
-    btn.setAttribute('aria-label', lang === 'en' ? 'Mudar para português' : 'Switch to English');
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
     try { localStorage.setItem('lang', lang); } catch (e) {}
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   apply(saved === 'en' ? 'en' : 'pt');
-  btn.addEventListener('click', function () {
-    apply(root.getAttribute('lang') === 'en' ? 'pt' : 'en');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
   });
   document.querySelectorAll('[data-copy]').forEach(function (el) {
     el.addEventListener('click', function () {
