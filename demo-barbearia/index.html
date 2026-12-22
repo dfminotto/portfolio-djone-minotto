@@ -5,247 +5,319 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demonstração de site para barbearia</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
+/* Barbearia de bairro com placa pintada à mão: verde-garrafa, osso, latão. Tipografia condensada de letreiro. */
 :root {
-  --bg: #15110e;
-  --surface: #211b17;
-  --surface-2: #1b1613;
-  --fg: #f6efe6;
-  --muted: #b5a797;
-  --line: #3a302a;
-  --accent: #d8a24a;
-  --pole-red: #c0392b;
-  --pole-blue: #2c5d8f;
-  color-scheme: dark;
+  --ink: #111312;
+  --bone: #eee8dc;
+  --bone-2: #e3dccd;
+  --green: #183329;
+  --green-2: #20443a;
+  --brass: #b5863a;
+  --red: #a8322a;
+  --muted: #6c6a62;
+  --line: rgba(17,19,18,.14);
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  overflow-x: hidden;
-}
-h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; text-wrap: balance; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+body { margin: 0; background: var(--bone); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
 a { color: inherit; }
-.banner {
-  margin: 12px auto 0; max-width: 1040px; padding: 10px 14px;
-  font-size: 13px; color: var(--muted);
-  border: 1px dashed var(--line); border-radius: 12px; text-align: center;
-}
-.wrap { max-width: 1040px; margin: 0 auto; }
+.in { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* Aviso de demonstração */
+.demo { background: var(--ink); color: #cfc8b8; font-size: 12.5px; text-align: center; padding: 8px 16px; letter-spacing: .01em; }
+
+/* Faixa com serviços correndo */
+.ticker { background: var(--brass); color: var(--ink); overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--ink); }
+.ticker div { display: inline-block; padding: 9px 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; animation: run 38s linear infinite; }
+.ticker span { margin: 0 22px; }
+.ticker i { font-style: normal; opacity: .55; }
+@keyframes run { to { transform: translateX(-50%); } }
 
 /* Cabeçalho */
-.top {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding-block: 20px;
-}
-.brand { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: .02em; text-decoration: none; }
-.pole { width: 14px; height: 36px; border-radius: 7px; border: 1px solid var(--line);
-  background: repeating-linear-gradient(-45deg, var(--pole-red) 0 6px, var(--fg) 6px 12px, var(--pole-blue) 12px 18px); }
-.nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
-.nav a { text-decoration: none; }
-.nav a:hover, .nav a:focus-visible { color: var(--fg); }
-@media (max-width: 640px) { .nav { display: none; } }
+header.top { position: absolute; left: 0; right: 0; z-index: 5; color: var(--bone); }
+header.top .in { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .04em; }
+.pole { width: 12px; height: 34px; border-radius: 6px; border: 1.5px solid var(--bone); background: repeating-linear-gradient(-45deg, var(--red) 0 5px, var(--bone) 5px 10px, #2b4f86 10px 15px); }
+nav.menu { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
+nav.menu a { text-decoration: none; opacity: .85; }
+nav.menu a:hover { opacity: 1; }
+nav.menu .book { opacity: 1; border: 1.5px solid var(--bone); padding: 9px 18px; border-radius: 2px; text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px; font-weight: 600; }
+@media (max-width: 760px) { nav.menu a:not(.book) { display: none; } }
 
 /* Hero */
-.hero { display: grid; gap: 36px; align-items: center; padding-block: 24px 64px; }
-@media (min-width: 800px) { .hero { grid-template-columns: 1.05fr .95fr; gap: 56px; } }
-.eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 16px; }
-h1 { font-size: clamp(44px, 9vw, 84px); line-height: .98; letter-spacing: -.035em; margin: 0 0 20px; }
-.lead { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 42ch; margin: 0 0 32px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn {
-  display: inline-block; padding: 14px 24px; border-radius: 999px;
-  font-weight: 600; text-decoration: none; border: 1px solid transparent;
-}
-.btn-primary { background: var(--accent); color: #1a1410; }
-.btn-ghost { border-color: var(--line); color: var(--fg); }
-.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.hero { position: relative; min-height: 640px; display: flex; align-items: flex-end; color: var(--bone); background: var(--green); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,19,18,.55) 0%, rgba(17,19,18,.15) 35%, rgba(17,19,18,.85) 100%); }
+.hero .in { position: relative; z-index: 2; width: 100%; padding-block: 140px 64px; }
+.since { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--brass); margin: 0 0 6px; }
+.hero h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(64px, 13vw, 168px); line-height: .86; letter-spacing: -.005em; margin: 0; max-width: 11ch; overflow-wrap: anywhere; }
+.hero-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-top: 28px; }
+.hero p.lead { margin: 0; max-width: 40ch; font-size: 18px; color: #ddd6c6; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 2px; text-decoration: none; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; border: 1.5px solid transparent; transition: transform .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.btn-brass { background: var(--brass); color: var(--ink); }
+.btn-line { border-color: currentColor; }
 
-/* Foto: usa foto.jpg desta pasta se existir; senão mostra o desenho */
-.photo {
-  position: relative; min-width: 0; aspect-ratio: 4 / 5; width: 100%;
-  border-radius: 28px; overflow: hidden; border: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 30% 20%, rgba(216,162,74,.18), transparent 60%),
-    repeating-linear-gradient(135deg, rgba(216,162,74,.07) 0 14px, transparent 14px 28px),
-    linear-gradient(160deg, #2a221c 0%, #171210 100%);
-}
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photo::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px;
-  background: repeating-linear-gradient(90deg, var(--pole-red) 0 18px, var(--fg) 18px 36px, var(--pole-blue) 36px 54px);
-  z-index: 1;
-}
-.photo .tools {
-  position: absolute; inset: 0; margin: auto; width: 46%; height: auto;
-  color: var(--accent); opacity: .85;
-}
-.photo .tag {
-  position: absolute; left: 16px; bottom: 16px; z-index: 1;
-  padding: 8px 14px; border-radius: 999px; font-size: 13px;
-  background: rgba(21,17,14,.8); border: 1px solid var(--line); color: var(--muted);
-}
+/* Títulos de seção */
+.kicker { display: flex; align-items: center; gap: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .18em; font-weight: 600; color: var(--muted); margin: 0 0 18px; }
+.kicker::before { content: ""; width: 28px; height: 1.5px; background: currentColor; }
+h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 7vw, 84px); line-height: .9; margin: 0; letter-spacing: 0; text-wrap: balance; }
+h2 em { font-family: var(--serif); font-weight: 400; text-transform: none; font-style: italic; color: var(--brass); letter-spacing: 0; }
+section { padding-block: 104px; }
 
-/* Faixa de destaques */
-.perks { display: grid; gap: 14px; }
-@media (min-width: 760px) { .perks { grid-template-columns: repeat(3, 1fr); } }
-.perk { background: var(--surface-2); border: 1px solid var(--line); border-radius: 20px; padding: 24px; min-width: 0; }
-.perk svg { width: 28px; height: 28px; color: var(--accent); margin-bottom: 14px; }
-.perk h3 { font-size: 18px; margin: 0 0 6px; }
-.perk p { margin: 0; color: var(--muted); font-size: 15px; }
+/* Sobre */
+.about { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 900px) { .about { grid-template-columns: 1fr 1fr; gap: 80px; } }
+.about p { font-size: 18px; color: #3b3a35; max-width: 46ch; margin: 22px 0 0; }
+.about figure { margin: 0; position: relative; min-width: 0; }
+.about figure img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; filter: saturate(.85); }
+.about figure figcaption { position: absolute; left: -1px; bottom: 24px; background: var(--ink); color: var(--bone); font-family: var(--serif); font-style: italic; font-size: 20px; padding: 12px 20px; }
+.facts { display: flex; gap: 40px; margin-top: 36px; flex-wrap: wrap; }
+.facts div { border-top: 1.5px solid var(--ink); padding-top: 12px; min-width: 120px; }
+.facts b { display: block; font-family: var(--display); font-size: 40px; font-weight: 800; line-height: 1; }
+.facts span { font-size: 13px; color: var(--muted); }
 
-/* Seções */
-section.block { padding-block: 64px 0; }
-.head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-.head h2 { font-size: clamp(28px, 5vw, 40px); letter-spacing: -.02em; margin: 0; line-height: 1.1; }
-.head p { margin: 0; color: var(--muted); font-size: 14px; }
+/* Tabela de preços estilo quadro de barbearia */
+.board { background: var(--green); color: var(--bone); }
+.board .kicker { color: #9fb3a9; }
+.board-grid { display: grid; gap: 56px; margin-top: 56px; }
+@media (min-width: 900px) { .board-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+.board h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; color: var(--brass); margin: 0 0 12px; }
+.price-list { list-style: none; margin: 0; padding: 0; }
+.price-list li { padding: 18px 0; border-bottom: 1px solid rgba(238,232,220,.16); }
+.price-list .row { display: flex; align-items: baseline; gap: 12px; }
+.price-list .name { font-family: var(--display); font-weight: 600; font-size: 26px; text-transform: uppercase; letter-spacing: .02em; }
+.price-list .dots { flex: 1; border-bottom: 1.5px dotted rgba(238,232,220,.35); transform: translateY(-6px); min-width: 20px; }
+.price-list .val { font-family: var(--display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+.price-list .desc { font-size: 14px; color: #b9c3bc; margin-top: 2px; }
+.price-list .time { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--brass); margin-left: 8px; }
+.board .note { margin-top: 40px; font-size: 13px; color: #9fb3a9; }
 
-.services { display: grid; gap: 14px; }
-@media (min-width: 720px) { .services { grid-template-columns: 1fr 1fr; } }
-.svc { display: flex; justify-content: space-between; gap: 20px; align-items: center;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; min-width: 0; }
-.svc h3 { font-size: 18px; margin: 0 0 4px; }
-.svc p { margin: 0; color: var(--muted); font-size: 14px; }
-.svc .price { font-family: "Space Grotesk", Inter, sans-serif; font-size: 22px; font-weight: 700; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Ritual */
+.ritual-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.ritual-head p { max-width: 38ch; color: #3b3a35; margin: 0; }
+.steps { display: grid; gap: 0; margin-top: 56px; border-top: 1.5px solid var(--ink); }
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step { padding: 28px 24px 8px 0; min-width: 0; }
+@media (min-width: 800px) { .step + .step { border-left: 1px solid var(--line); padding-left: 24px; } }
+.step .n { font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--brass); line-height: 1; }
+.step h3 { font-family: var(--display); text-transform: uppercase; font-weight: 800; font-size: 26px; margin: 14px 0 8px; letter-spacing: .01em; }
+.step p { margin: 0; color: #4a4943; font-size: 15px; }
 
-.split { display: grid; gap: 14px; }
-@media (min-width: 760px) { .split { grid-template-columns: 1.1fr .9fr; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; min-width: 0; }
-.card h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; font-weight: 600; }
-.card ul { list-style: none; margin: 0; padding: 0; }
-.card li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.card li:last-child { border-bottom: 0; }
-.card li span:last-child { font-variant-numeric: tabular-nums; }
-.card .open { color: var(--accent); font-weight: 600; }
-.card .closed { color: var(--muted); }
-.card .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+/* Galeria */
+.gallery { padding-block: 0 104px; }
+.g-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 800px) { .g-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; } .g-grid .big { grid-row: span 2; } }
+.g-grid figure { margin: 0; overflow: hidden; background: var(--bone-2); min-width: 0; }
+.g-grid img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; transition: transform .6s ease; filter: saturate(.85); }
+@media (min-width: 800px) { .g-grid img { aspect-ratio: auto; } }
+.g-grid figure:hover img { transform: scale(1.04); }
 
-.chamou {
-  margin-top: 14px; display: grid; gap: 18px; align-items: center;
-  background: linear-gradient(120deg, #2a221c, var(--surface)); border: 1px solid var(--line); border-radius: 24px; padding: 30px;
-}
-@media (min-width: 760px) { .chamou { grid-template-columns: 1fr auto; } }
-.chamou h3 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 8px; text-transform: none; color: var(--fg); font-weight: 700; }
-.chamou p { margin: 0; color: var(--muted); }
+/* Visite */
+.visit { background: var(--ink); color: var(--bone); }
+.visit .kicker { color: #8f8b80; }
+.visit-grid { display: grid; gap: 56px; margin-top: 48px; }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: 1fr 1fr 1fr; gap: 48px; } }
+.visit h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 26px; color: var(--brass); margin: 0 0 16px; }
+.hours { list-style: none; margin: 0; padding: 0; }
+.hours li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(238,232,220,.14); font-variant-numeric: tabular-nums; }
+.hours li span:first-child { color: #bdb6a7; }
+.hours .off { color: #7f7b71; }
+.visit address { font-style: normal; font-size: 20px; line-height: 1.5; }
+.visit .small { font-size: 13px; color: #8f8b80; margin-top: 14px; }
 
-footer { margin-top: 72px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* Chamou */
+.chamou { background: var(--brass); color: var(--ink); padding-block: 72px; }
+.chamou .in { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .chamou .in { grid-template-columns: 1.4fr auto; } }
+.chamou h2 { font-size: clamp(36px, 5vw, 60px); }
+.chamou h2 em { color: var(--ink); }
+.chamou p { margin: 14px 0 0; max-width: 52ch; font-size: 17px; }
+.chamou .btn { background: var(--ink); color: var(--bone); }
+
+footer { background: var(--ink); color: #8f8b80; font-size: 13px; }
+footer .in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
+footer a { color: #cfc8b8; }
 </style>
 </head>
 <body>
-<p class="banner wrap">Demonstração. Os serviços, preços e horários abaixo são exemplos para mostrar como ficaria um site de barbearia.</p>
 
-<div class="wrap">
+<div class="demo">Site de demonstração. Serviços, preços, horários e endereço são exemplos.</div>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Corte</span><i>✦</i><span>Barba na navalha</span><i>✦</i><span>Toalha quente</span><i>✦</i><span>Sobrancelha</span><i>✦</i><span>Hora marcada</span><i>✦</i><span>Sem fila</span><i>✦</i>
+  <span>Corte</span><i>✦</i><span>Barba na navalha</span><i>✦</i><span>Toalha quente</span><i>✦</i><span>Sobrancelha</span><i>✦</i><span>Hora marcada</span><i>✦</i><span>Sem fila</span><i>✦</i>
+</div></div>
+
+<div style="position:relative">
   <header class="top">
-    <a class="brand" href="#"><span class="pole" aria-hidden="true"></span><span id="marca">Sua barbearia</span></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#servicos">Serviços</a>
-      <a href="#horarios">Horários</a>
-      <a href="#">Agendar</a>
-    </nav>
+    <div class="in">
+      <a class="brand" href="#"><span class="pole" aria-hidden="true"></span><span class="js-nome">Sua barbearia</span></a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#casa">A casa</a>
+        <a href="#precos">Preços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#visite">Visite</a>
+        <a class="book" href="#">Agendar</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Barbearia · Corte e barba</p>
-        <h1 id="nome">Sua barbearia</h1>
-        <p class="lead">Corte, barba e atendimento com hora marcada, sem fila. Cuidado de quem entende do ofício.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#">Agendar horário</a>
-          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=80" alt="Cadeira de barbeiro de couro preto em frente a uma parede de tijolos" fetchpriority="high">
+    <div class="in">
+      <p class="since">Barbearia de bairro</p>
+      <h1 class="js-nome">Sua barbearia</h1>
+      <div class="hero-row">
+        <p class="lead">Corte bem feito, barba na navalha e um horário que é seu. Chegou, sentou, foi atendido.</p>
+        <div class="btns">
+          <a class="btn btn-brass" href="#">Agendar horário</a>
+          <a class="btn btn-line" href="#precos">Ver preços</a>
         </div>
-      </div>
-
-      <div class="photo" role="img" aria-label="Foto ilustrativa da barbearia">
-        <img src="foto.jpg" alt="" onerror="this.remove()">
-        <svg class="tools" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="20" cy="46" r="8"/>
-          <circle cx="44" cy="46" r="8"/>
-          <path d="M26 41 L50 12 M38 41 L14 12"/>
-        </svg>
-        <span class="tag">Foto ilustrativa</span>
       </div>
     </div>
-
-    <div class="perks">
-      <article class="perk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
-        <h3>Hora marcada</h3>
-        <p>Escolha o horário pelo site e chegue sem esperar na fila.</p>
-      </article>
-      <article class="perk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l6 9 6-9M12 12v9M8 21h8"/></svg>
-        <h3>Atendimento com calma</h3>
-        <p>Corte e barba feitos com tempo, do jeito que você gosta.</p>
-      </article>
-      <article class="perk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <h3>Perto de você</h3>
-        <p>Endereço, rota e contato sempre à mão na página.</p>
-      </article>
-    </div>
-
-    <section class="block" id="servicos" aria-labelledby="titulo-servicos">
-      <div class="head">
-        <h2 id="titulo-servicos">Serviços</h2>
-        <p>Valores de exemplo</p>
-      </div>
-      <div class="services">
-        <div class="svc"><div><h3>Corte masculino</h3><p>Tesoura ou máquina, com acabamento</p></div><span class="price">R$ 35</span></div>
-        <div class="svc"><div><h3>Barba</h3><p>Toalha quente e navalha</p></div><span class="price">R$ 25</span></div>
-        <div class="svc"><div><h3>Corte e barba</h3><p>O combo completo</p></div><span class="price">R$ 55</span></div>
-        <div class="svc"><div><h3>Sobrancelha</h3><p>Alinhamento com navalha</p></div><span class="price">R$ 10</span></div>
-      </div>
-    </section>
-
-    <section class="block" id="horarios" aria-labelledby="titulo-horarios">
-      <div class="split">
-        <div class="card">
-          <h3 id="titulo-horarios">Horários de atendimento</h3>
-          <ul>
-            <li><span>Segunda a sexta</span><span class="open">9h às 19h</span></li>
-            <li><span>Sábado</span><span class="open">9h às 17h</span></li>
-            <li><span>Domingo</span><span class="closed">Fechado</span></li>
-          </ul>
-          <p class="note">Horários de exemplo.</p>
-        </div>
-        <div class="card">
-          <h3>Endereço</h3>
-          <p style="margin:0;color:var(--muted)">Rua do exemplo, 123<br>Centro · Sua cidade</p>
-          <p class="note">Endereço de exemplo.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="chamou" aria-labelledby="chamou">
-      <div>
-        <h3 id="chamou">Atendimento automático no WhatsApp</h3>
-        <p>Quer que o WhatsApp do seu negócio responda os clientes e marque horários sozinho, na agenda que você já usa?</p>
-      </div>
-      <a class="btn btn-ghost" href="https://chamou.pt" target="_blank" rel="noopener">Conhecer o Chamou</a>
-    </section>
-  </main>
-
-  <footer>
-    <span>Site de demonstração feito por Djone Minotto</span>
-    <span>djoneminotto@gmail.com</span>
-  </footer>
+  </div>
 </div>
+
+<main>
+  <section id="casa">
+    <div class="in about">
+      <div>
+        <p class="kicker">A casa</p>
+        <h2>Tesoura, navalha e <em>tempo</em> para fazer direito</h2>
+        <p>Aqui ninguém corre com o seu corte. Cada atendimento tem hora marcada, então dá para conversar, ajustar o detalhe e sair do jeito que você queria.</p>
+        <div class="facts">
+          <div><b>45 min</b><span>por atendimento</span></div>
+          <div><b>3</b><span>cadeiras</span></div>
+          <div><b>6 dias</b><span>por semana</span></div>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80" alt="Cliente sentado na cadeira do barbeiro" loading="lazy">
+        <figcaption>Atendimento com hora marcada</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="board" id="precos">
+    <div class="in">
+      <p class="kicker">Preços</p>
+      <h2>O quadro <em>da casa</em></h2>
+      <div class="board-grid">
+        <div>
+          <h3>Cabelo</h3>
+          <ul class="price-list">
+            <li><div class="row"><span class="name">Corte</span><span class="dots"></span><span class="val">R$ 35</span></div><div class="desc">Tesoura ou máquina, lavagem e finalização <span class="time">40 min</span></div></li>
+            <li><div class="row"><span class="name">Degradê</span><span class="dots"></span><span class="val">R$ 40</span></div><div class="desc">Fade na máquina com acabamento na navalha <span class="time">45 min</span></div></li>
+            <li><div class="row"><span class="name">Infantil</span><span class="dots"></span><span class="val">R$ 30</span></div><div class="desc">Até 12 anos <span class="time">30 min</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Barba e combos</h3>
+          <ul class="price-list">
+            <li><div class="row"><span class="name">Barba</span><span class="dots"></span><span class="val">R$ 25</span></div><div class="desc">Toalha quente, navalha e balm <span class="time">30 min</span></div></li>
+            <li><div class="row"><span class="name">Corte + barba</span><span class="dots"></span><span class="val">R$ 55</span></div><div class="desc">O serviço completo <span class="time">70 min</span></div></li>
+            <li><div class="row"><span class="name">Sobrancelha</span><span class="dots"></span><span class="val">R$ 10</span></div><div class="desc">Alinhamento na navalha <span class="time">10 min</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Valores de exemplo para a demonstração.</p>
+    </div>
+  </section>
+
+  <section id="ritual">
+    <div class="in">
+      <div class="ritual-head">
+        <div>
+          <p class="kicker">A barba</p>
+          <h2>Como é feita <em>na navalha</em></h2>
+        </div>
+        <p>Do jeito tradicional, em quatro etapas, sem pressa.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">i.</div><h3>Toalha quente</h3><p>Abre os poros e amacia os pelos.</p></div>
+        <div class="step"><div class="n">ii.</div><h3>Espuma</h3><p>Aplicada no pincel, para a navalha deslizar.</p></div>
+        <div class="step"><div class="n">iii.</div><h3>Navalha</h3><p>Desenho e acabamento fio a fio.</p></div>
+        <div class="step"><div class="n">iv.</div><h3>Toalha fria e balm</h3><p>Fecha os poros e hidrata a pele.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="galeria" aria-label="Galeria">
+    <div class="in">
+      <div class="g-grid">
+        <figure class="big"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1400&q=80" alt="Barbeiro usando navalha no acabamento do corte" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" alt="Máquinas, tesoura e pente sobre uma bancada" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=800&q=80" alt="Barbeiro cortando cabelo com tesoura" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1621645582931-d1d3e6564943?auto=format&fit=crop&w=800&q=80" alt="Cadeira de barbeiro preta e prata" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" alt="Barbeiro finalizando o cabelo com secador" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visite">
+    <div class="in">
+      <p class="kicker">Visite</p>
+      <h2>Passa <em>aqui</em></h2>
+      <div class="visit-grid">
+        <div>
+          <h3>Horários</h3>
+          <ul class="hours">
+            <li><span>Segunda</span><span class="off">Fechado</span></li>
+            <li><span>Terça a sexta</span><span>9h – 20h</span></li>
+            <li><span>Sábado</span><span>8h – 18h</span></li>
+            <li><span>Domingo</span><span>9h – 13h</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Endereço</h3>
+          <address>Rua do Exemplo, 123<br>Centro · Sua cidade</address>
+          <p class="small">Endereço de exemplo.</p>
+        </div>
+        <div>
+          <h3>Agende</h3>
+          <p style="margin:0 0 22px;color:#bdb6a7">Escolha o serviço e o horário. Leva menos de um minuto.</p>
+          <a class="btn btn-brass" href="#">Agendar horário</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamou" aria-labelledby="chamou-t">
+    <div class="in">
+      <div>
+        <h2 id="chamou-t">O WhatsApp que <em>marca sozinho</em></h2>
+        <p>Quer que o WhatsApp da barbearia responda os clientes e marque horários sozinho, na agenda que você já usa?</p>
+      </div>
+      <a class="btn" href="https://chamou.pt" target="_blank" rel="noopener">Conhecer o Chamou</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Demonstração feita por Djone Minotto · djoneminotto@gmail.com</span>
+    <span>Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+  </div>
+</footer>
 
 <script>
 (function () {
-  var params = new URLSearchParams(window.location.search);
-  var nome = (params.get('nome') || '').trim().slice(0, 60);
-  if (nome) {
-    document.getElementById('nome').textContent = nome;
-    document.getElementById('marca').textContent = nome;
-    document.title = nome + ' · Demonstração';
-  }
+  var nome = (new URLSearchParams(location.search).get('nome') || '').trim().slice(0, 40);
+  if (!nome) return;
+  document.querySelectorAll('.js-nome').forEach(function (el) { el.textContent = nome; });
+  document.title = nome + ' · Demonstração';
 })();
 </script>
 </body>
