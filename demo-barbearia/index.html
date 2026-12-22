@@ -27,38 +27,82 @@ body {
   overflow-x: hidden;
 }
 .banner {
-  margin: 12px auto 0; max-width: 880px; padding: 10px 14px;
+  margin: 12px auto 0; max-width: 960px; padding: 10px 14px;
   font-size: 13px; color: var(--muted);
   border: 1px dashed var(--line); border-radius: 12px; text-align: center;
 }
-.wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 56px; }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 32px 56px; }
+
+/* Hero */
+.hero { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 760px) { .hero { grid-template-columns: 1.05fr .95fr; gap: 48px; } }
 .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px; }
-h1 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-size: clamp(40px, 9vw, 76px); line-height: 1; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; }
+h1 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-size: clamp(40px, 9vw, 72px); line-height: 1; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; }
 .lead { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 40ch; margin: 0 0 28px; }
 .cta {
-  display: inline-block; padding: 14px 22px; border-radius: 999px;
+  display: inline-block; padding: 14px 24px; border-radius: 999px;
   background: var(--accent); color: #1a1410; font-weight: 600; text-decoration: none;
 }
 .cta:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* Foto: usa foto.jpg desta pasta se existir; senão mostra o desenho */
+.photo {
+  position: relative; min-width: 0; aspect-ratio: 4 / 5; width: 100%;
+  border-radius: 24px; overflow: hidden; border: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(135deg, rgba(216,162,74,.07) 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, #2a221c 0%, #171210 100%);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px;
+  background: repeating-linear-gradient(90deg, #c0392b 0 18px, #f6efe6 18px 36px, #2c5d8f 36px 54px);
+  z-index: 1;
+}
+.photo .scissors {
+  position: absolute; inset: 0; margin: auto; width: 46%; height: auto;
+  color: var(--accent); opacity: .85;
+}
+
+/* Serviços e horários */
 .grid { display: grid; gap: 16px; margin-top: 56px; }
 @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0; }
 .card h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
 .card ul { list-style: none; margin: 0; padding: 0; }
-.card li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.card li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .card li:last-child { border-bottom: 0; }
 .card .price { color: var(--accent); font-weight: 600; white-space: nowrap; }
 .card .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+
+.chamou { margin-top: 16px; }
+.chamou p { margin: 0 0 16px; color: var(--muted); }
+.chamou .cta { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+
 footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 <p class="banner">Demonstração. Os serviços, preços e horários abaixo são exemplos para mostrar como ficaria um site de barbearia.</p>
 <main class="wrap">
-  <p class="eyebrow">Barbearia</p>
-  <h1 id="nome">Sua barbearia</h1>
-  <p class="lead">Corte, barba e atendimento com hora marcada, sem fila.</p>
-  <a class="cta" href="#">Agendar horário</a>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Barbearia</p>
+      <h1 id="nome">Sua barbearia</h1>
+      <p class="lead">Corte, barba e atendimento com hora marcada, sem fila.</p>
+      <a class="cta" href="#">Agendar horário</a>
+    </div>
+
+    <div class="photo" aria-hidden="true">
+      <img src="foto.jpg" alt="" onerror="this.remove()">
+      <svg class="scissors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <circle cx="20" cy="46" r="8"/>
+        <circle cx="44" cy="46" r="8"/>
+        <path d="M26 41 L50 12 M38 41 L14 12"/>
+      </svg>
+    </div>
+  </div>
 
   <div class="grid">
     <section class="card" aria-labelledby="servicos">
@@ -83,9 +127,9 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
     </section>
   </div>
 
-  <section class="card" style="margin-top:16px" aria-labelledby="chamou">
+  <section class="card chamou" aria-labelledby="chamou">
     <h2 id="chamou">Atendimento automático no WhatsApp</h2>
-    <p style="margin:0 0 12px">Quer que o WhatsApp do seu negócio responda os clientes e marque horários sozinho, na agenda que você já usa?</p>
+    <p>Quer que o WhatsApp do seu negócio responda os clientes e marque horários sozinho, na agenda que você já usa?</p>
     <a class="cta" href="https://chamou.pt" target="_blank" rel="noopener">Conhecer o Chamou</a>
   </section>
 
