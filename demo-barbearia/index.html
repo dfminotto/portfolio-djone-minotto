@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demonstração de site para barbearia</title>
+<meta name="robots" content="noindex">
+<style>
+:root {
+  --bg: #15110e;
+  --surface: #211b17;
+  --fg: #f6efe6;
+  --muted: #b5a797;
+  --line: #3a302a;
+  --accent: #d8a24a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+.banner {
+  margin: 12px auto 0; max-width: 880px; padding: 10px 14px;
+  font-size: 13px; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: 12px; text-align: center;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 56px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px; }
+h1 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-size: clamp(40px, 9vw, 76px); line-height: 1; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; }
+.lead { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 40ch; margin: 0 0 28px; }
+.cta {
+  display: inline-block; padding: 14px 22px; border-radius: 999px;
+  background: var(--accent); color: #1a1410; font-weight: 600; text-decoration: none;
+}
+.cta:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.grid { display: grid; gap: 16px; margin-top: 56px; }
+@media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0; }
+.card h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.card li:last-child { border-bottom: 0; }
+.card .price { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.card .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<p class="banner">Demonstração. Os serviços, preços e horários abaixo são exemplos para mostrar como ficaria um site de barbearia.</p>
+<main class="wrap">
+  <p class="eyebrow">Barbearia</p>
+  <h1 id="nome">Sua barbearia</h1>
+  <p class="lead">Corte, barba e atendimento com hora marcada, sem fila.</p>
+  <a class="cta" href="#">Agendar horário</a>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="servicos">
+      <h2 id="servicos">Serviços (exemplo)</h2>
+      <ul>
+        <li><span>Corte masculino</span><span class="price">R$ 35</span></li>
+        <li><span>Barba</span><span class="price">R$ 25</span></li>
+        <li><span>Corte e barba</span><span class="price">R$ 55</span></li>
+        <li><span>Sobrancelha</span><span class="price">R$ 10</span></li>
+      </ul>
+      <p class="note">Valores de exemplo.</p>
+    </section>
+
+    <section class="card" aria-labelledby="horarios">
+      <h2 id="horarios">Horários (exemplo)</h2>
+      <ul>
+        <li><span>Segunda a sexta</span><span>9h às 19h</span></li>
+        <li><span>Sábado</span><span>9h às 17h</span></li>
+        <li><span>Domingo</span><span>Fechado</span></li>
+      </ul>
+      <p class="note">Horários de exemplo.</p>
+    </section>
+  </div>
+
+  <footer>Site de demonstração feito por Djone Minotto · djoneminotto@gmail.com</footer>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var nome = (params.get('nome') || '').trim();
+  if (nome) {
+    var el = document.getElementById('nome');
+    el.textContent = nome.slice(0, 60);
+    document.title = nome.slice(0, 60) + ' · Demonstração';
+  }
+})();
+</script>
+</body>
+</html>
