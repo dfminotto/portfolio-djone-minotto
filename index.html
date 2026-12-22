@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Portfólio Djone Minotto</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Portfólio de um desenvolvedor e DBA Oracle com três projetos reais, todos ligados a atender e captar clientes para pequenos negócios: um site para escritório de contabilidade, o Habu (CRM imobiliário com IA) e o Chamou (atendimento automático no WhatsApp). Visual escuro, com nome grande no topo e link para o GitHub.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
@@ -53,12 +53,25 @@ body {
 }
 .wrap { max-width: 980px; margin: 0 auto; padding-block: 56px 72px; }
 
+/* Language switch */
+.lang-row { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.lang {
+  font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--fg); cursor: pointer;
+}
+.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pt, .en { display: inline; }
+html[lang="en"] .pt { display: none; }
+html:not([lang="en"]) .en { display: none; }
+
 /* Hero */
 .hero { padding-block: 24px 56px; position: relative; }
 .portrait { display: block; width: 100%; max-width: 240px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 18px; border: 1px solid var(--line); margin-top: 40px; }
 @media (min-width: 760px) {
   .hero { padding-right: 320px; }
   .portrait { position: absolute; right: 0; top: 24px; width: 280px; max-width: none; margin: 0; }
+  .lang-row { position: absolute; right: 0; top: -48px; margin: 0; }
 }
 .status {
   display: inline-flex; align-items: center; gap: 8px;
@@ -103,7 +116,6 @@ h1 span { color: var(--accent); display: block; }
   display: flex; align-items: center; gap: 12px;
 }
 .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.sublabel { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 
 /* Projects */
 .projects { display: grid; gap: 14px; margin-bottom: 40px; }
@@ -142,21 +154,6 @@ h1 span { color: var(--accent); display: block; }
 .go::after { content: "→"; transition: transform .2s ease; }
 .project:hover .go::after { transform: translateX(4px); }
 
-/* Testimonial */
-.quote {
-  margin: 0;
-  padding: 36px;
-  border-radius: 18px;
-  background: var(--fg);
-  color: var(--bg);
-}
-.quote p {
-  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
-  font-size: clamp(22px, 3.4vw, 30px);
-  line-height: 1.25; letter-spacing: -.01em; margin: 0;
-}
-.quote cite { display: block; margin-top: 18px; font-style: normal; font-size: 14px; opacity: .7; }
-
 footer {
   margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -169,45 +166,49 @@ footer a { color: var(--accent); font-weight: 600; }
 }
 </style>
 <main class="wrap">
+  <div class="lang-row">
+    <button type="button" class="lang" id="lang-btn" aria-label="Switch language / Mudar idioma">EN</button>
+  </div>
+
   <section class="hero">
-    <p class="status">Disponível para projetos</p>
+    <p class="status"><span class="pt">Disponível para projetos</span><span class="en">Available for projects</span></p>
     <h1>Djone<span>Minotto.</span></h1>
-    <p class="lead">Sites e ferramentas que atendem e captam clientes para pequenos negócios.</p>
-    <p class="contact"><a href="mailto:djoneminotto@gmail.com">djoneminotto@gmail.com</a> · +351 912 416 461 <button type="button" class="copy" onclick="navigator.clipboard.writeText('djoneminotto@gmail.com').then(()=>{this.textContent='E-mail copiado'}).catch(()=>{})">Copiar e-mail</button></p>
-    <img class="portrait" src="me.png" alt="Foto de Djone Minotto">
+    <p class="lead"><span class="pt">Sites e ferramentas que atendem e captam clientes para pequenos negócios.</span><span class="en">Websites and tools that attract and serve clients for small businesses.</span></p>
+    <p class="contact"><a href="mailto:djoneminotto@gmail.com">djoneminotto@gmail.com</a> · +351 912 416 461 <button type="button" class="copy" data-copy="djoneminotto@gmail.com"><span class="pt">Copiar e-mail</span><span class="en">Copy email</span></button></p>
+    <img class="portrait" src="me.png" alt="Foto de Djone Minotto / Photo of Djone Minotto">
   </section>
 
-  <section class="about" aria-label="Sobre">
-    <p>Sou desenvolvedor e DBA Oracle. Trabalho com banco de dados desde 2022, hoje como consultor externo para um banco europeu, com RAC, Exadata, Data Guard, RMAN e tuning no dia a dia. Também trabalho com SQL Server, MySQL e PostgreSQL.</p>
-    <p>Sou tecnólogo em Análise e Desenvolvimento de Sistemas, formado em 2021, e desenvolvo sites e produtos próprios, do código à produção. Quando um projeto pede desenvolvimento e banco de dados juntos, cubro os dois lados. Código no <a href="https://github.com/dfminotto" target="_blank" rel="noopener">GitHub</a>.</p>
+  <section class="about" aria-label="Sobre / About">
+    <p><span class="pt">Sou desenvolvedor e DBA Oracle. Trabalho com banco de dados desde 2022, hoje como consultor externo para um banco europeu, com RAC, Exadata, Data Guard, RMAN e tuning no dia a dia. Também trabalho com SQL Server, MySQL e PostgreSQL.</span><span class="en">I am a developer and Oracle DBA. I have worked with databases since 2022, now as an external consultant for a European bank, with RAC, Exadata, Data Guard, RMAN and performance tuning day to day. I also work with SQL Server, MySQL and PostgreSQL.</span></p>
+    <p><span class="pt">Sou tecnólogo em Análise e Desenvolvimento de Sistemas, formado em 2021, e desenvolvo sites e produtos próprios, do código à produção. Quando um projeto pede desenvolvimento e banco de dados juntos, cubro os dois lados. Código no <a href="https://github.com/dfminotto" target="_blank" rel="noopener">GitHub</a>.</span><span class="en">I have a technologist degree in Systems Analysis and Development, graduated in 2021, and I build websites and my own products, from code to production. When a project needs development and databases together, I cover both sides. Code is on <a href="https://github.com/dfminotto" target="_blank" rel="noopener">GitHub</a>.</span></p>
   </section>
 
-  <p class="label">Projetos</p>
+  <p class="label"><span class="pt">Projetos</span><span class="en">Projects</span></p>
   <section class="projects">
     <a class="project" href="https://cmgrupocontabil.com.br/" target="_blank" rel="noopener">
       <div class="project-head">
         <h2>CM Grupo Contábil</h2>
-        <span class="tag">Cliente</span>
+        <span class="tag"><span class="pt">Cliente</span><span class="en">Client</span></span>
       </div>
-      <p>Site para um escritório de contabilidade que atende MEI, microempresas e pequenas empresas. Feito sem custo para o escritório da minha irmã.</p>
+      <p><span class="pt">Site para um escritório de contabilidade que atende MEI, microempresas e pequenas empresas. Feito sem custo para o escritório da minha irmã.</span><span class="en">Website for an accounting office serving MEIs (sole traders), micro and small businesses. Built at no cost for my sister's office.</span></p>
       <span class="go">cmgrupocontabil.com.br</span>
     </a>
 
     <a class="project" href="https://chamou.pt" target="_blank" rel="noopener">
       <div class="project-head">
         <h2>Chamou</h2>
-        <span class="tag">Produto próprio</span>
+        <span class="tag"><span class="pt">Produto próprio</span><span class="en">Own product</span></span>
       </div>
-      <p>Atendimento automático no WhatsApp para negócios. Responde o cliente com serviços, preços e horários, e faz marcações na agenda, sincronizada com Google Calendar ou Outlook. Desenvolvido por mim, do produto ao deploy.</p>
+      <p><span class="pt">Atendimento automático no WhatsApp para negócios. Responde o cliente com serviços, preços e horários, e faz marcações na agenda, sincronizada com Google Calendar ou Outlook. Desenvolvido por mim, do produto ao deploy.</span><span class="en">Automatic WhatsApp support for businesses. Answers customers with services, prices and opening hours, and books appointments in the calendar, synced with Google Calendar or Outlook. Built by me, from product to deploy.</span></p>
       <span class="go">chamou.pt</span>
     </a>
 
     <a class="project" href="https://habu.pt" target="_blank" rel="noopener">
       <div class="project-head">
         <h2>Habu</h2>
-        <span class="tag">Produto próprio</span>
+        <span class="tag"><span class="pt">Produto próprio</span><span class="en">Own product</span></span>
       </div>
-      <p>CRM para imobiliárias, no Brasil e em Portugal. Responde o lead em segundos, monta o perfil de procura do cliente e sugere os imóveis da carteira que encaixam, com o motivo de cada um. Desenvolvido por mim, do produto ao deploy.</p>
+      <p><span class="pt">CRM para imobiliárias, no Brasil e em Portugal. Responde o lead em segundos, monta o perfil de procura do cliente e sugere os imóveis da carteira que encaixam, com o motivo de cada um. Desenvolvido por mim, do produto ao deploy.</span><span class="en">CRM for real estate agencies, in Brazil and Portugal. Replies to leads within seconds, builds each client's search profile and suggests the properties in the portfolio that fit, with the reason for each. Built by me, from product to deploy.</span></p>
       <span class="go">habu.pt</span>
     </a>
   </section>
@@ -215,6 +216,32 @@ footer a { color: var(--accent); font-weight: 600; }
   <footer>
     <span>Djone Minotto · Porto, Portugal · <a href="https://github.com/dfminotto" target="_blank" rel="noopener">GitHub</a></span>
     <span><a href="mailto:djoneminotto@gmail.com">djoneminotto@gmail.com</a> · +351 912 416 461</span>
-    <span>Sites · Sistemas · Automação · Oracle DBA</span>
+    <span><span class="pt">Sites · Sistemas · Automação · Oracle DBA</span><span class="en">Websites · Systems · Automation · Oracle DBA</span></span>
   </footer>
 </main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('lang-btn');
+  function apply(lang) {
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+    btn.textContent = lang === 'en' ? 'PT' : 'EN';
+    btn.setAttribute('aria-label', lang === 'en' ? 'Mudar para português' : 'Switch to English');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  apply(saved === 'en' ? 'en' : 'pt');
+  btn.addEventListener('click', function () {
+    apply(root.getAttribute('lang') === 'en' ? 'pt' : 'en');
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var text = el.getAttribute('data-copy');
+      navigator.clipboard.writeText(text).then(function () {
+        el.textContent = root.getAttribute('lang') === 'en' ? 'Email copied' : 'E-mail copiado';
+      }).catch(function () {});
+    });
+  });
+})();
+</script>
