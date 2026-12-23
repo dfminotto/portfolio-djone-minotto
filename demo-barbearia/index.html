@@ -172,8 +172,8 @@ section { padding-block: 104px; }
 .wa-top small { opacity: .8; font-size: 12px; }
 .wa-close { margin-left: auto; background: none; border: 0; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; padding: 4px 6px; }
 .wa-body { padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 300px; max-height: 52vh; overflow-y: auto; }
-.msg { max-width: 82%; padding: 8px 11px 6px; border-radius: 10px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,.08); color: #111; animation: pop .25s ease both; }
-.msg.in { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+.msg { white-space: pre-line; flex: none; max-width: 82%; padding: 8px 11px 6px; border-radius: 10px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,.08); color: #111; animation: pop .25s ease both; }
+.msg.in { margin: 0; padding: 8px 11px 6px; background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
 .msg.out { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 2px; }
 .msg time { display: block; text-align: right; font-size: 11px; color: #667781; margin-top: 2px; }
 .msg.typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
@@ -359,7 +359,7 @@ footer a { color: #cfc8b8; }
 <div class="wa-panel" id="wa-panel" role="dialog" aria-label="Simulação de marcação pelo WhatsApp" hidden>
   <div class="wa-top">
     <div class="wa-avatar" aria-hidden="true"><span></span></div>
-    <div><b class="js-nome">A sua barbearia</b><small>Responde na hora</small></div>
+    <div><b class="js-nome">A sua barbearia</b><small>Resposta automática</small></div>
     <button class="wa-close" id="wa-close" type="button" aria-label="Fechar">×</button>
   </div>
   <div class="wa-body" id="wa-body" aria-live="polite"></div>
@@ -397,12 +397,14 @@ footer a { color: #cfc8b8; }
   var timers = [];
   function hhmm(add) { var d = new Date(Date.now() + add * 1000); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   var script = [
-    ['out', 'Olá! Queria marcar um corte para sábado', 400],
-    ['in', 'Olá! Bem-vindo à ' + nome + ' ✂️ Para sábado tenho livre às 10:00, 11:30 ou 15:00. Qual prefere?', 1600],
-    ['out', '11:30', 1400],
-    ['in', 'É corte simples ou corte + barba?', 1300],
-    ['out', 'Corte + barba', 1300],
-    ['in', 'Ficou marcado ✅ Corte + barba, sábado às 11:30. Envio um lembrete na véspera. Até sábado!', 1700]
+    ['out', 'Olá! Queria marcar um corte', 400],
+    ['in', 'Olá! Fala com ' + nome + '. O que quer marcar?\n1. Corte\n2. Barba\n3. Corte + barba', 1600],
+    ['out', '3', 1400],
+    ['in', 'Corte + barba, 20 €. Que dia prefere?\n1. Quinta\n2. Sexta\n3. Sábado', 1700],
+    ['out', '3', 1400],
+    ['in', 'Sábado tenho livre:\n1. 10:00\n2. 11:30\n3. 15:00', 1600],
+    ['out', '2', 1400],
+    ['in', 'Marcação confirmada ✅\nCorte + barba, sábado às 11:30.\nSe precisar de desmarcar, responda “cancelar”.', 1700]
   ];
   function add(cls, text) {
     var m = document.createElement('div'); m.className = 'msg ' + cls;
