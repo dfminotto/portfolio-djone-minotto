@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/demo-:tipo(barbearia|cabeleireiro|estetica|dentista)", "destination": "https://demos-chamou.vercel.app/:tipo/", "permanent": false },
+    { "source": "/demo-:tipo(barbearia|cabeleireiro|estetica|dentista)/", "destination": "https://demos-chamou.vercel.app/:tipo/", "permanent": false }
+  ]
+}
